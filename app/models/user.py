@@ -1,0 +1,20 @@
+from app.database.base import Base
+from sqlalchemy import String,DateTime,Boolean
+from sqlalchemy.orm import mapped_column,Mapped,relationship
+from datetime import datetime
+
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id:Mapped[int] = mapped_column(primary_key=True)
+    name:Mapped[str] = mapped_column(String(100),nullable=False)
+    email:Mapped[str] = mapped_column(String(50),unique=True,nullable=False)
+    hashed_password:Mapped[str] = mapped_column(String(255),nullable=False)
+    created_at:Mapped[datetime] = mapped_column(DateTime,default=datetime.now,nullable=False)
+    is_active:Mapped[bool] = mapped_column(Boolean,default=True,nullable=False)
+
+    subscriptions:Mapped[list["Subscription"]] = relationship(
+        back_populates="user"
+    )
