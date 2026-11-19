@@ -1,7 +1,7 @@
 from app.database.base import Base
 from sqlalchemy import String,DateTime,Boolean,Text,Numeric
 from sqlalchemy.orm import mapped_column,Mapped,relationship
-from datetime import datetime
+from datetime import datetime,timezone
 from decimal import Decimal
 
 
@@ -15,7 +15,7 @@ class Plan(Base):
     price:Mapped[Decimal] = mapped_column(Numeric(10,2),nullable=False)
     duration:Mapped[int] = mapped_column(nullable=False)
     is_active:Mapped[bool] = mapped_column(Boolean,default=True,nullable=False)
-    created_at:Mapped[datetime] = mapped_column(DateTime,default = datetime.now, nullable=False)
+    created_at:Mapped[datetime] = mapped_column(DateTime(timezone=True),default =lambda: datetime.now(timezone.utc), nullable=False)
 
     subscriptions:Mapped[list["Subscription"]] = relationship(
         back_populates="plan"
