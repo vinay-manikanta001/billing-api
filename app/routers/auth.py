@@ -3,6 +3,8 @@ from app.schemas.user import UserRegisterSchema,UserResponseSchema,UserLoginSche
 from sqlalchemy.orm import Session
 from app.database.sessions import get_db
 from app.services.auth import register_user,login_user
+from app.models import User
+from app.utils.verification import token_validation
 
 router = APIRouter(
     prefix="/auth",
@@ -37,6 +39,35 @@ def login(user_data:UserLoginSchema,db:Session = Depends(get_db)):
         "access_token" : access_token,
         "token_type":"bearer"
     }
+
+@router.get("/verify-email")
+def verify_email(token:str,db:Session = Depends(get_db)):
+
+    user_id = token_validation(token)
+
+    if user_id is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or Expired Verification Token"
+        )
+
+    user = db.query(User).filter(User.id == user_id).first()
+
+    if user is None:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
+    if user.is_verified:
+        return {"message":"Email already verified"}
+
+    user.is_verified = True
+
+    db.commit()
+
+    return {"message": "Email verified successfully"}
+
+
 
 
 

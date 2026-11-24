@@ -15,6 +15,11 @@ class Settings(BaseSettings):
     JWT_SECRET_KEY: str
     JWT_ALGORITHM:str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES:int = 30
+    MAIL_USERNAME:str
+    MAIL_PASSWORD:str
+    MAIL_SERVER:str
+    MAIL_PORT:int
+    BASE_URL: str = "http://localhost:8000"
 
     @property
     def DATABASE_URL(self) -> URL:

@@ -3,6 +3,8 @@ from app.schemas.user import UserRegisterSchema,UserLoginSchema
 from app.models.user import User
 from app.utils.jwt import create_access_token
 from app.utils.security import hash_password, verify_password
+from app.utils.verification import create_verification_link
+from app.services.email import send_email
 
 
 def register_user(db:Session,user_data:UserRegisterSchema):
@@ -23,6 +25,29 @@ def register_user(db:Session,user_data:UserRegisterSchema):
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
+
+    verification_link = create_verification_link(new_user.id)
+    subject = "Verify Your Email - Billing API"
+    body = f"""
+    Hello {new_user.name},
+
+    Thank you for registering with Billing API.
+
+    Please click the link below to verify your email:
+
+    {verification_link}
+
+    This link expires in 15 minutes.
+
+    Thank you,
+    Billing API Team
+    """
+
+    send_email(
+        to_email=new_user.email,
+        subject=subject,
+        body = body
+    )
 
     return new_user
 
