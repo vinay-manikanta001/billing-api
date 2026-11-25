@@ -1,10 +1,11 @@
 from fastapi import APIRouter,Depends,HTTPException
-from app.schemas.user import UserRegisterSchema,UserResponseSchema,UserLoginSchema
+from app.schemas.user import UserRegisterSchema,UserResponseSchema,UserLoginSchema,ForgotPasswordSchema,ResetPasswordSchema
 from sqlalchemy.orm import Session
 from app.database.sessions import get_db
-from app.services.auth import register_user,login_user
+from app.services.auth import register_user,login_user,forgot_password as forgot_password_service,reset_password as reset_password_service
 from app.models import User
 from app.utils.verification import token_validation
+
 
 router = APIRouter(
     prefix="/auth",
@@ -66,6 +67,32 @@ def verify_email(token:str,db:Session = Depends(get_db)):
     db.commit()
 
     return {"message": "Email verified successfully"}
+
+@router.post("/forgot-password")
+def forgot_password(email:ForgotPasswordSchema,db:Session = Depends(get_db)):
+    result = forgot_password_service(db,email.email)
+
+    return result
+
+@router.post("/reset-password")
+def reset_password(reset:ResetPasswordSchema,db:Session = Depends(get_db)):
+
+    result = reset_password_service(db,reset.token,reset.new_password)
+
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail = "invalid or expired reset token"
+        )
+
+    return result
+
+
+
+
+
+
+
 
 
 

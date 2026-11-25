@@ -20,4 +20,4 @@ app.include_router(users_router,prefix=settings.API_V1_PREFIX)
 
 @app.get("/")
 def root():
-    return {"message": "Billing api is running successful"}
+    return {"message": "Billing api is running successfully"}

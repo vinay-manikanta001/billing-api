@@ -15,6 +15,7 @@ class User(Base):
     created_at:Mapped[datetime] = mapped_column(DateTime(timezone=True),default=lambda: datetime.now(timezone.utc),nullable=False)
     is_active:Mapped[bool] = mapped_column(Boolean,default=True,nullable=False)
     is_verified:Mapped[bool] = mapped_column(Boolean,default=False,nullable = False)
+    password_reset_at:Mapped[datetime] = mapped_column(DateTime(timezone=True),default=None,nullable=True)
 
     subscriptions:Mapped[list["Subscription"]] = relationship(
         back_populates="user"
