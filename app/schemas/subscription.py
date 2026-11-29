@@ -21,3 +21,10 @@ class SubscriptionResponseSchema(BaseModel):
     auto_renew:bool
     price_at_purchase:Decimal
     created_at:datetime
+
+class ChangeSubscriptionResponseSchema(BaseModel):
+
+    message:str
+    change_type :str
+    price_difference:Decimal
+    subscription : SubscriptionResponseSchema
