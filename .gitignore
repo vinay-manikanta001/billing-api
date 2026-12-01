@@ -19,6 +19,8 @@ __pycache__/
 # Logs
 *.log
 
+generated_invoices/
+test_invoice_pdf.py
 
 db.env
 

@@ -3,6 +3,12 @@ from decimal import Decimal
 from app.database.base import Base
 from sqlalchemy.orm import Mapped,mapped_column,relationship
 from datetime import datetime,timezone
+from enum import Enum
+
+class SubscriptionStatus(str,Enum):
+    ACTIVE = "ACTIVE"
+    PAST_DUE = "PAST_DUE"
+    EXPIRED = "EXPIRED"
 
 
 class Subscription(Base):
@@ -17,6 +23,8 @@ class Subscription(Base):
     auto_renew:Mapped[bool] = mapped_column(Boolean,default=False,nullable=False)
     price_at_purchase:Mapped[Decimal] = mapped_column(Numeric(10,2),nullable=False)
     created_at:Mapped[datetime]= mapped_column(DateTime(timezone=True),default=lambda: datetime.now(timezone.utc),nullable=False)
+    cancelled_at:Mapped[datetime | None]=mapped_column(DateTime(timezone=True),nullable=True)
+    grace_period_end:Mapped[datetime | None] = mapped_column(DateTime(timezone=True),nullable=True)
 
     user:Mapped["User"] = relationship(
         back_populates="subscriptions"

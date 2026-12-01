@@ -28,3 +28,17 @@ class ChangeSubscriptionResponseSchema(BaseModel):
     change_type :str
     price_difference:Decimal
     subscription : SubscriptionResponseSchema
+
+class CancelSubscriptionResponseSchema(BaseModel):
+
+    message:str
+    status:str
+    auto_renew:bool
+    cancelled_at:datetime | None
+
+class UpdateAutoRenewRequestSchema(BaseModel):
+    auto_renew:bool
+
+class UpdateAutoRenewResponseSchema(BaseModel):
+    message: str
+    auto_renew: bool
